@@ -64,7 +64,7 @@ fun InventoryNavHost(
                 {
                     navController.navigate("${ItemEditDestination.route}/$it")
                 },
-                navigateBack = { navController.navigateUp() }
+                navigateBack = { navController.popBackStack() }
             )
         }
         composable(
