@@ -60,8 +60,10 @@ class ItemDetailsViewModel(
         }
     }
 
-    suspend fun deleteItem() {
-        itemsRepository.deleteItem(uiState.value.itemDetails.toItem())
+    fun deleteItem() {
+        viewModelScope.launch {
+            itemsRepository.deleteItem(uiState.value.itemDetails.toItem())
+        }
     }
 }
 
